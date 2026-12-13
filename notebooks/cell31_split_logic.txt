@@ -1,0 +1,78 @@
+
+import pandas as pd
+import numpy as np
+from pathlib import Path
+
+clean_dir = Path("/content/SOC_CICIDS2017/cleaned")
+csv_files = sorted(clean_dir.glob("*.csv"))
+
+X_parts = {"train": [], "val": [], "test": []}
+y_parts = {"train": [], "val": [], "test": []}
+
+# Existing group assignments from Step 2.13
+group_to_split = {}
+
+for group in train_meta["FeatureHash"].unique():
+    group_to_split[int(group)] = "train"
+
+for group in val_meta["FeatureHash"].unique():
+    group_to_split[int(group)] = "val"
+
+for group in test_meta["FeatureHash"].unique():
+    group_to_split[int(group)] = "test"
+
+for file in csv_files:
+    print("Loading:", file.name)
+
+    for chunk in pd.read_csv(
+        file,
+        usecols=selected_features + ["Label"],
+        chunksize=25000
+    ):
+        X = chunk[selected_features]
+
+        hashes = pd.util.hash_pandas_object(
+            X, index=False
+        ).to_numpy()
+
+        assignments = pd.Series(hashes).map(group_to_split)
+
+        if assignments.isna().any():
+            raise ValueError("Unassigned feature hash detected!")
+
+        for split in ["train", "val", "test"]:
+            mask = (assignments == split).to_numpy()
+
+            if mask.any():
+                X_parts[split].append(
+                    X.loc[mask].to_numpy(dtype=np.float32)
+                )
+
+                y_parts[split].append(
+                    chunk.loc[mask, "Label"].to_numpy(dtype=np.int8)
+                )
+
+X_train = np.concatenate(X_parts["train"])
+X_val = np.concatenate(X_parts["val"])
+X_test = np.concatenate(X_parts["test"])
+
+y_train = np.concatenate(y_parts["train"])
+y_val = np.concatenate(y_parts["val"])
+y_test = np.concatenate(y_parts["test"])
+
+print("\nFINAL DATASET SHAPES")
+print("X_train:", X_train.shape, "| y_train:", y_train.shape)
+print("X_val:  ", X_val.shape, "| y_val:  ", y_val.shape)
+print("X_test: ", X_test.shape, "| y_test: ", y_test.shape)
+
+print("\nClass distribution:")
+for name, y in [
+    ("TRAIN", y_train),
+    ("VALIDATION", y_val),
+    ("TEST", y_test)
+]:
+    print(
+        f"{name}: "
+        f"BENIGN={np.sum(y == 0):,} | "
+        f"ATTACK={np.sum(y == 1):,}"
+    )

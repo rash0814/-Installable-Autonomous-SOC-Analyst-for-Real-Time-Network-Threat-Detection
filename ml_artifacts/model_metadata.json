@@ -1,0 +1,41 @@
+{
+    "dataset": "CICIDS2017",
+    "task": "Binary network flow classification",
+    "label_mapping": {
+        "0": "BENIGN",
+        "1": "ATTACK"
+    },
+    "selected_features": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Mean",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "SYN Flag Count",
+        "ACK Flag Count"
+    ],
+    "feature_dtype": "float32",
+    "random_state": 42,
+    "provisional_rf_threshold": 0.7,
+    "threshold_selection": "Highest validation F1 among tested thresholds",
+    "final_test_evaluation_completed": true,
+    "live_feature_compatibility_verified": false,
+    "provisional_best_model": "Random Forest",
+    "selection_metric": "Validation F1-score",
+    "comparison_threshold": 0.5,
+    "test_dataset_size": 419207,
+    "test_thresholds_reported": [
+        0.5,
+        0.7
+    ],
+    "test_evaluation_limitations": "Held-out CICIDS2017 feature-group split; temporal/session independence and live deployment performance are not established."
+}

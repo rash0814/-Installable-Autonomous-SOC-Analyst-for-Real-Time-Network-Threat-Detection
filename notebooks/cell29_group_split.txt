@@ -1,0 +1,62 @@
+
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import GroupShuffleSplit
+
+# Reuse selected_hash_df from Step 2.11
+data = selected_hash_df.copy()
+
+# First split: 70% train, 30% remaining
+split1 = GroupShuffleSplit(
+    n_splits=1,
+    train_size=0.70,
+    random_state=42
+)
+
+train_idx, remaining_idx = next(
+    split1.split(
+        data,
+        y=data["Label"],
+        groups=data["FeatureHash"]
+    )
+)
+
+train_meta = data.iloc[train_idx]
+remaining_meta = data.iloc[remaining_idx]
+
+# Second split: 15% validation, 15% test
+split2 = GroupShuffleSplit(
+    n_splits=1,
+    train_size=0.50,
+    random_state=42
+)
+
+val_idx, test_idx = next(
+    split2.split(
+        remaining_meta,
+        y=remaining_meta["Label"],
+        groups=remaining_meta["FeatureHash"]
+    )
+)
+
+val_meta = remaining_meta.iloc[val_idx]
+test_meta = remaining_meta.iloc[test_idx]
+
+for name, subset in [
+    ("TRAIN", train_meta),
+    ("VALIDATION", val_meta),
+    ("TEST", test_meta)
+]:
+    print(
+        f"{name}: {len(subset):,} rows | "
+        f"BENIGN={(subset['Label'] == 0).sum():,} | "
+        f"ATTACK={(subset['Label'] == 1).sum():,}"
+    )
+
+train_groups = set(train_meta["FeatureHash"])
+val_groups = set(val_meta["FeatureHash"])
+test_groups = set(test_meta["FeatureHash"])
+
+print("\nTrain/Validation overlap:", len(train_groups & val_groups))
+print("Train/Test overlap:", len(train_groups & test_groups))
+print("Validation/Test overlap:", len(val_groups & test_groups))

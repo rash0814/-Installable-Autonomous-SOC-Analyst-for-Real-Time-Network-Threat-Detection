@@ -1,0 +1,31 @@
+import json
+from pathlib import Path
+
+with open("trainnig.ipynb", "r", encoding="utf-8") as f:
+    notebook = json.load(f)
+
+matches = []
+
+for i, cell in enumerate(notebook["cells"]):
+    if cell.get("cell_type") != "code":
+        continue
+
+    source = "".join(cell.get("source", []))
+
+    if (
+        "y_test" in source
+        and (
+            "predict_proba(X_test)" in source
+            or "predict(X_test)" in source
+        )
+    ):
+        matches.append((i + 1, source))
+
+if matches:
+    for number, source in matches:
+        path = Path(f"evaluation_cell_{number}.txt")
+        path.write_text(source, encoding="utf-8")
+        print(f"Found evaluation code in Cell {number}")
+        print(f"Saved: {path.resolve()}")
+else:
+    print("No matching evaluation cell found.")

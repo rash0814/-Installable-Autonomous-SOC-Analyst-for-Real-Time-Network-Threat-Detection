@@ -1,0 +1,288 @@
+
+/* Security Alerts Dashboard */
+
+.alerts-panel {
+  background: #101e32;
+  border: 1px solid #24344c;
+  border-radius: 15px;
+  padding: 28px;
+  min-width: 0;
+}
+
+.alerts-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.alerts-panel-header h2 {
+  color: #f8fafc;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.alerts-panel-header p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.alerts-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.alerts-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 850px;
+}
+
+.alerts-table th {
+  padding: 16px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #334155;
+  white-space: nowrap;
+}
+
+.alerts-table td {
+  padding: 18px 16px;
+  color: #e2e8f0;
+  font-size: 13px;
+  border-bottom: 1px solid #24344c;
+  vertical-align: middle;
+}
+
+.alerts-table tbody tr:hover {
+  background: #172a43;
+}
+
+.alerts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.alerts-threat {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.alerts-ip {
+  color: #7dd3fc;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.alerts-severity {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.alerts-severity.high {
+  background: #4c1725;
+  color: #fda4af;
+}
+
+.alerts-severity.medium {
+  background: #49341a;
+  color: #fbbf24;
+}
+
+.alerts-severity.low {
+  background: #123e37;
+  color: #6ee7b7;
+}
+
+.alerts-severity.unknown {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.alerts-empty,
+.alerts-loading {
+  text-align: center;
+  color: #94a3b8;
+  padding: 35px 16px;
+  font-size: 14px;
+}
+
+.alerts-error {
+  background: #451a24;
+  border: 1px solid #9f1239;
+  color: #fda4af;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .alerts-panel {
+    padding: 20px;
+  }
+
+  .alerts-table th,
+  .alerts-table td {
+    padding: 13px 12px;
+  }
+}
+
+
+/* Alert Investigation Button */
+
+.alerts-view-btn {
+  background: #12365b;
+  color: #7dd3fc;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.alerts-view-btn:hover {
+  background: #1d4e7a;
+  border-color: #38bdf8;
+}
+
+.alerts-view-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+/* Investigation Details */
+
+.alerts-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.alerts-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #172a43;
+  border: 1px solid #243b55;
+  border-radius: 10px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.alerts-detail-item span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.alerts-detail-item strong {
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.alerts-description {
+  margin-top: 24px;
+  padding: 22px;
+  background: #172a43;
+  border-left: 3px solid #38bdf8;
+  border-radius: 10px;
+}
+
+.alerts-description h3 {
+  color: #f8fafc;
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.alerts-description p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.alerts-investigation-note {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 20px 0 0;
+}
+
+@media (max-width: 1000px) {
+  .alerts-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .alerts-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Security Alerts Search */
+
+.alerts-search-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.alerts-search-container label {
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.alerts-search-input {
+  width: 100%;
+  max-width: 520px;
+  padding: 13px 16px;
+  background: #172a43;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  color: #f8fafc;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.alerts-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.alerts-search-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.alerts-search-count {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .alerts-search-input {
+    max-width: 100%;
+  }
+}
+

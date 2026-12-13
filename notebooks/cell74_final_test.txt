@@ -1,0 +1,34 @@
+import json
+
+with open("trainnig.ipynb", "r", encoding="utf-8") as f:
+    notebook = json.load(f)
+
+keywords = [
+    "predict_proba",
+    "y_test",
+    "test_results",
+    "confusion_matrix"
+]
+
+print("SEARCH RESULTS")
+print("=" * 50)
+
+found = False
+
+for i, cell in enumerate(notebook["cells"]):
+    if cell["cell_type"] != "code":
+        continue
+
+    source = "".join(cell.get("source", []))
+
+    matches = [
+        word for word in keywords
+        if word.lower() in source.lower()
+    ]
+
+    if matches:
+        found = True
+        print(f"Cell {i + 1}: {', '.join(matches)}")
+
+if not found:
+    print("No matching cells found.")

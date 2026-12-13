@@ -1,0 +1,245 @@
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.overview-stat-card {
+  background: #101e32;
+  border: 1px solid #24344c;
+  border-radius: 15px;
+  padding: 24px;
+  min-height: 145px;
+}
+
+.overview-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.overview-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a2b43;
+  border-radius: 10px;
+  width: 43px;
+  height: 43px;
+}
+
+.overview-stat-card strong {
+  color: #f8fafc;
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.overview-info-panel {
+  background: #101e32;
+  border: 1px solid #24344c;
+  border-radius: 15px;
+  padding: 28px;
+}
+
+.overview-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #38bdf8;
+  margin-bottom: 25px;
+}
+
+.overview-panel-title h2 {
+  color: #f8fafc;
+  font-size: 18px;
+  margin: 0;
+}
+
+.overview-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.overview-info-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overview-info-grid span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.overview-info-grid strong {
+  color: #e2e8f0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.overview-error {
+  background: #451a24;
+  color: #fda4af;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1150px) {
+  .overview-cards,
+  .overview-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .overview-cards,
+  .overview-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Network Monitoring Control Panel */
+
+.monitor-control-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: #101e32;
+  border: 1px solid #24344c;
+  border-radius: 15px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.monitor-control-info {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.monitor-control-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #12365b;
+  color: #38bdf8;
+  border-radius: 12px;
+}
+
+.monitor-control-info h2 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  color: #f8fafc;
+}
+
+.monitor-control-info p {
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.monitor-control-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.monitor-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.monitor-status.online {
+  color: #34d399;
+}
+
+.monitor-status.offline {
+  color: #fb7185;
+}
+
+.monitor-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.monitor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.monitor-btn.start {
+  background: #047857;
+  color: #ffffff;
+}
+
+.monitor-btn.start:hover:not(:disabled) {
+  background: #059669;
+}
+
+.monitor-btn.stop {
+  background: #9f1239;
+  color: #ffffff;
+}
+
+.monitor-btn.stop:hover:not(:disabled) {
+  background: #be123c;
+}
+
+.monitor-btn.refresh {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+.monitor-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.monitor-action-message {
+  background: #12365b;
+  border: 1px solid #2563eb;
+  color: #bfdbfe;
+  border-radius: 10px;
+  padding: 13px 18px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .monitor-control-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+

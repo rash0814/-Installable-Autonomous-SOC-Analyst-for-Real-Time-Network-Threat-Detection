@@ -1,0 +1,432 @@
+
+.threat-page {
+  padding-bottom: 40px;
+}
+
+.threat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.threat-refresh,
+.threat-clear-btn {
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid #34577c;
+  background: #173554;
+  color: #eaf4ff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.threat-refresh:hover,
+.threat-clear-btn:hover {
+  background: #24517b;
+}
+
+.threat-status-row,
+.threat-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.threat-status-card,
+.threat-metric,
+.threat-panel {
+  background: #101e30;
+  border: 1px solid #243951;
+  border-radius: 15px;
+}
+
+.threat-status-card,
+.threat-metric {
+  padding: 22px;
+  min-width: 0;
+}
+
+.threat-label,
+.threat-metric span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #91a9c4;
+}
+
+.threat-status-card strong,
+.threat-metric strong {
+  display: block;
+  font-size: 24px;
+  color: #f2f7ff;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.threat-status-card small,
+.threat-metric small {
+  color: #8ba2ba;
+  line-height: 1.5;
+}
+
+.threat-green {
+  color: #49d4a0 !important;
+}
+
+.threat-muted {
+  color: #d7a760 !important;
+}
+
+.threat-metric {
+  text-align: left;
+}
+
+.threat-metric strong {
+  font-size: 35px;
+}
+
+.threat-two-columns {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.threat-panel {
+  padding: 24px;
+  margin-top: 24px;
+  min-width: 0;
+}
+
+.threat-two-columns .threat-panel {
+  margin-top: 0;
+}
+
+.threat-panel-heading {
+  margin-bottom: 24px;
+}
+
+.threat-panel-heading h2 {
+  color: #f2f7ff;
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.threat-panel-heading p {
+  color: #91a9c4;
+  font-size: 13px;
+  margin: 0;
+}
+
+.threat-detector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.threat-detector {
+  background: #15283e;
+  border: 1px solid #29415d;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: left;
+  min-width: 0;
+}
+
+.threat-detector-top,
+.threat-detector-bottom,
+.threat-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.threat-detector-icon {
+  color: #49b9ff;
+  font-size: 24px;
+}
+
+.threat-type {
+  color: #87a9c8;
+  font-size: 11px;
+}
+
+.threat-detector h3 {
+  font-size: 15px;
+  color: #eaf3ff;
+  margin: 18px 0;
+}
+
+.threat-detector-bottom {
+  color: #91a9c4;
+  font-size: 12px;
+}
+
+.threat-detector-bottom strong {
+  color: #eaf3ff;
+  font-size: 22px;
+}
+
+.threat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.threat-bar-label {
+  color: #c5d6e9;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.threat-bar-track {
+  height: 10px;
+  background: #253950;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.threat-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2675b8, #46c3e9);
+  border-radius: 10px;
+  transition: width 0.35s ease;
+}
+
+/* INTERACTIVE CARDS */
+
+.threat-clickable {
+  appearance: none;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.threat-clickable:hover {
+  background: #1a334c;
+  border-color: #45b9f4;
+  transform: translateY(-2px);
+}
+
+.threat-clickable:focus-visible {
+  outline: 3px solid #56c8ff;
+  outline-offset: 3px;
+}
+
+.threat-card-selected {
+  border-color: #48bdf7 !important;
+  box-shadow: 0 0 0 1px #48bdf7;
+  background: #19364f;
+}
+
+/* TIMELINE */
+
+.threat-timeline {
+  height: 245px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.threat-timeline-column {
+  flex: 1 0 70px;
+  min-width: 70px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.threat-timeline-value {
+  color: #b8d2ec;
+  font-size: 12px;
+}
+
+.threat-timeline-track {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid #34516c;
+}
+
+.threat-timeline-bar {
+  width: 65%;
+  background: linear-gradient(0deg, #27659b, #42bfe9);
+  border-radius: 6px 6px 0 0;
+}
+
+.threat-timeline-column small {
+  color: #91a9c4;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* FILTERED RESULTS */
+
+.threat-results-section {
+  scroll-margin-top: 24px;
+}
+
+.threat-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 22px;
+  background: #152a42;
+  border: 1px solid #294a68;
+  border-radius: 12px;
+}
+
+.threat-filter-summary h3 {
+  color: #edf5ff;
+  margin: 10px 0;
+  font-size: 19px;
+}
+
+.threat-filter-summary p {
+  color: #9fb7ce;
+  font-size: 13px;
+  margin: 0;
+}
+
+.threat-toolbar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.threat-toolbar label {
+  color: #b5c9dd;
+  font-size: 13px;
+}
+
+.threat-toolbar select {
+  background: #172b42;
+  color: #edf5ff;
+  border: 1px solid #35516e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-width: 170px;
+}
+
+.threat-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.threat-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.threat-table th {
+  color: #9cb4cc;
+  font-size: 12px;
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid #30445e;
+  white-space: nowrap;
+}
+
+.threat-table td {
+  padding: 15px 12px;
+  color: #d9e6f4;
+  font-size: 12px;
+  border-bottom: 1px solid #20354b;
+  overflow-wrap: anywhere;
+}
+
+.threat-table tr:hover td {
+  background: #182d43;
+}
+
+.threat-severity {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #2b4058;
+}
+
+.threat-severity.high {
+  color: #ff8d98;
+  background: #482530;
+}
+
+.threat-severity.medium {
+  color: #f2c16f;
+  background: #493a23;
+}
+
+.threat-severity.low {
+  color: #64d6b0;
+  background: #20463e;
+}
+
+.threat-empty,
+.threat-footer {
+  color: #91a9c4;
+  font-size: 13px;
+  padding: 14px 0;
+}
+
+.threat-warning {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #b88140;
+  border-radius: 10px;
+  background: #3a2d22;
+  color: #f2d1a2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .threat-status-row,
+  .threat-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .threat-two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .threat-status-row,
+  .threat-metrics,
+  .threat-detector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .threat-panel {
+    padding: 16px;
+  }
+
+  .threat-filter-summary {
+    align-items: flex-start;
+  }
+}
